@@ -2,7 +2,7 @@
 
 # Velora — Argentine Commerce MCP
 
-> ⚠️ **The hosted endpoint is temporarily offline.** The service it fronts is paused, so `tools.somosvelora.com` returns 404 right now — the manifest and the tool contracts below are still accurate, but the URLs will not answer until it is back up. Nothing here is abandoned; the docs are kept honest on purpose.
+> **Status:** live. The production server (`somosvelora.com/api/mcp`, API key required) runs on Google Cloud Run. `tools.somosvelora.com` is a separate free, public demo with fictional data and no auth.
 
 **A hosted, multi-capability commerce toolkit for Argentina — real AFIP invoicing, MercadoPago, logistics, catalog and WhatsApp behind one authenticated endpoint.**
 
@@ -13,7 +13,7 @@ Velora is a hosted [Model Context Protocol](https://modelcontextprotocol.io) ser
 ## Endpoint
 
 ```
-https://tools.somosvelora.com/api/mcp
+https://somosvelora.com/api/mcp
 ```
 
 Transport: streamable HTTP. Auth: API key (per-tenant HMAC) or OAuth 2.1 (WorkOS bearer). Any MCP client — Claude, OpenAI, Gemini, Cursor, or your own agent — consumes the same endpoint.
@@ -29,7 +29,7 @@ Point any MCP client that supports a remote **streamable HTTP** server at the en
   "mcpServers": {
     "velora": {
       "type": "http",
-      "url": "https://tools.somosvelora.com/api/mcp",
+      "url": "https://somosvelora.com/api/mcp",
       "headers": {
         "X-API-Key": "<your-key>",
         "X-Business-Id": "<your-business-id>"
@@ -41,7 +41,7 @@ Point any MCP client that supports a remote **streamable HTTP** server at the en
 
 The exact config key (`type`/`transport`) varies by client — use your client's remote/HTTP MCP server format. Request access at [somosvelora.com](https://somosvelora.com).
 
-The pure fiscal helpers (`validate_cuit`, `split_iva`, and the rest) are also available **without authentication** at `https://tools.somosvelora.com/api/mcp/public`.
+The pure fiscal helpers (`validate_cuit`, `split_iva`, and the rest) are also available **without authentication** at `https://somosvelora.com/api/mcp/public` (9 tools). For a no-key demo of the full tool surface with fictional data, see [tools.somosvelora.com](https://tools.somosvelora.com) ([source](https://github.com/crossi-dev/velora-mcp-demo)).
 
 ## Tool packs
 
@@ -63,7 +63,7 @@ The pure fiscal helpers (`validate_cuit`, `split_iva`, and the rest) are also av
 Full machine-readable catalog — list every tool with a `tools/list` call against the public endpoint (no auth):
 
 ```bash
-curl -s https://tools.somosvelora.com/api/mcp/public \
+curl -s https://somosvelora.com/api/mcp/public \
   -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
 ```
@@ -81,11 +81,11 @@ AFIP's web services (WSAA + WSFE) are notoriously painful: attached PKCS#7 CMS s
 ## Links
 
 - Site: [somosvelora.com](https://somosvelora.com)
-- Toolkit endpoint: [tools.somosvelora.com](https://tools.somosvelora.com)
-- Blog (AFIP integration field notes): [somosvelora.com/blog](https://somosvelora.com/blog) — ⚠️ currently returns 404 while the site's `/blog` route is down
+- Public demo (fictional data, no auth): [tools.somosvelora.com](https://tools.somosvelora.com)
+- Blog (AFIP integration field notes): [somosvelora.com/blog](https://somosvelora.com/blog)
 
 ---
 
 This repository is the public manifest and documentation for the Velora MCP server. The server itself is hosted; this repo carries the `server.json` registry manifest and connection docs.
 
-> Built by directing Claude Code — scoped, generated, and verified at runtime. The method is the point — the same one behind 2 fixes merged into [Mastra](https://github.com/mastra-ai/mastra) (26k★ TS AI-agent framework): [#19604](https://github.com/mastra-ai/mastra/pull/19604), [#19610](https://github.com/mastra-ai/mastra/pull/19610).
+> Built by directing Claude Code — scoped, generated, and verified at runtime. The method is the point — the same one behind 3 fixes merged into [Mastra](https://github.com/mastra-ai/mastra) (30k★ TS AI-agent framework): [#19604](https://github.com/mastra-ai/mastra/pull/19604), [#19610](https://github.com/mastra-ai/mastra/pull/19610), [#19675](https://github.com/mastra-ai/mastra/pull/19675).
