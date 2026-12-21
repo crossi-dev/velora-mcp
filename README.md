@@ -1,14 +1,14 @@
-> This repo contains the public manifest/docs for a hosted service — the full implementation runs in production as part of Velora.
+> This repo contains the public manifest/docs for a hosted service — the server code lives in the Velora app, not in this repo.
 
 # Velora — Argentine Commerce MCP
 
-> **Status:** live. The production server (`somosvelora.com/api/mcp`, API key required) runs on Google Cloud Run. `tools.somosvelora.com` is a separate free, public demo with fictional data and no auth.
+> **Status:** portfolio project. Velora has no customers and no real business volume — it is a working build that shows what the toolkit can do. The hosted server (`somosvelora.com/api/mcp`, API key required) is deployed on Google Cloud Run. `tools.somosvelora.com` is a separate free, public demo with fictional data and no auth.
 
-**A hosted, multi-capability commerce toolkit for Argentina — real AFIP invoicing, MercadoPago, logistics, catalog and WhatsApp behind one authenticated endpoint.**
+**A hosted, multi-capability commerce toolkit for Argentina — AFIP invoicing, MercadoPago, logistics, catalog and WhatsApp behind one authenticated endpoint.**
 
 Velora is a hosted [Model Context Protocol](https://modelcontextprotocol.io) server that gives AI agents tools to operate commerce in Argentina: fiscal invoicing (AFIP/ARCA), payments (MercadoPago), logistics (Andreani / PedidosYa), catalog, cash register, and WhatsApp messaging — authenticated and tenant-isolated.
 
-> Other AFIP MCP servers exist (some emit invoices, some only search the docs). Velora's angle is the **bundle**: fiscal is one of several commerce rails — payments, logistics, catalog, messaging — exposed through a single hosted, authenticated endpoint, so an agent runs a whole Argentine business, not just invoicing.
+> Other AFIP MCP servers exist (some emit invoices, some only search the docs). Velora's angle is the **bundle**: fiscal is one of several commerce rails — payments, logistics, catalog, messaging — exposed through a single hosted, authenticated endpoint, so an agent can run a whole Argentine business, not just invoicing.
 
 ## Endpoint
 
@@ -18,7 +18,7 @@ https://somosvelora.com/api/mcp
 
 Transport: streamable HTTP. Auth: API key (per-tenant HMAC) or OAuth 2.1 (WorkOS bearer). Any MCP client — Claude, OpenAI, Gemini, Cursor, or your own agent — consumes the same endpoint.
 
-**Free during early access.** No usage cost while we onboard the first builders — the fiscal and pure tools run no LLM on our side, so it stays cheap to keep open.
+**Free; no paid plans.** Velora is a portfolio project, not a commercial service — the fiscal and pure tools run no LLM on the server side, so it stays cheap to keep open.
 
 ## Connect
 
@@ -47,7 +47,7 @@ The pure fiscal helpers (`validate_cuit`, `split_iva`, and the rest) are also av
 
 | Pack | What it does |
 |------|--------------|
-| **Fiscal (AFIP/ARCA)** | `emit_invoice` (real CAE — Factura A/B/C + Consumidor Final), `consultar_comprobante` / `consultar_padron` (invoice + taxpayer lookup), `get_fiscal_readiness`. `emit_nota` (NC/ND): **sandbox only today — real credit/debit-note emission is in progress.** |
+| **Fiscal (AFIP/ARCA)** | `emit_invoice` (Factura A/B/C + Consumidor Final; built to issue a real CAE once a business completes ARCA onboarding), `consultar_comprobante` / `consultar_padron` (invoice + taxpayer lookup), `get_fiscal_readiness`. `emit_nota` (NC/ND): **sandbox only today — real credit/debit-note emission is in progress.** |
 | **Pure (always on)** | `validate_cuit`, `validate_cuil`, `validate_cbu`, `build_afip_qr`, `format_ars`, `to_afip_date`, `split_iva`, `describe_invoice_type`, `parse_ar_amount` |
 | **Payments** | MercadoPago links, tracked payments, payment-intent status |
 | **Logistics** | quote / create / track shipments (Andreani, PedidosYa) |
@@ -58,7 +58,7 @@ The pure fiscal helpers (`validate_cuit`, `split_iva`, and the rest) are also av
 | **Reports** | `query_sales` — sales analytics |
 | **Connection** | `connection_status` — per-integration setup state (call this first) |
 
-> **Maturity / what's live.** `emit_invoice` (Factura A/B/C + Consumidor Final), the lookup tools, and the Pure tools are production-verified against real AFIP. `emit_nota` (NC/ND) currently emits in **sandbox only** — real credit/debit-note emission is not yet wired (it returns `sandbox: true`, never a fake CAE). Payments, Logistics and Messaging are real tools that require **per-tenant credential onboarding** (connect MercadoPago / Andreani / WhatsApp) — until a tenant connects them they return demo data or fail gracefully, so don't wire them into a production flow before onboarding. `emit_invoice` issues a real CAE only once ARCA onboarding is complete (check with `get_fiscal_readiness`); otherwise it returns a clearly-flagged sandbox response (`sandbox: true`), never a fake CAE presented as real.
+> **Maturity / what works today.** The Pure tools are local computations with no external calls. `emit_invoice` (Factura A/B/C + Consumidor Final) and the lookup tools call AFIP/ARCA's web services (WSAA + WSFE, padrón). `emit_nota` (NC/ND) currently emits in **sandbox only** — real credit/debit-note emission is not yet wired (it returns `sandbox: true`, never a fake CAE). Payments, Logistics and Messaging are real tools that require **per-tenant credential onboarding** (connect MercadoPago / Andreani / WhatsApp) — until a tenant connects them they return demo data or fail gracefully, so don't wire them into a production flow before onboarding. `emit_invoice` issues a real CAE only once ARCA onboarding is complete (check with `get_fiscal_readiness`); otherwise it returns a clearly-flagged sandbox response (`sandbox: true`), never a fake CAE presented as real.
 
 Full machine-readable catalog — list every tool with a `tools/list` call against the public endpoint (no auth):
 
@@ -74,9 +74,10 @@ AFIP's web services (WSAA + WSFE) are notoriously painful: attached PKCS#7 CMS s
 
 ## Status
 
-- ✅ Real AFIP invoicing verified in production (live CAE issuance for an onboarded tenant).
-- ✅ MercadoPago payments and the pure validation/formatting tools are live.
-- 🔧 Logistics & messaging require per-tenant credential onboarding (see **Maturity** above).
+- ✅ AFIP invoicing is built to issue a real CAE once a business completes ARCA onboarding, and returns a flagged sandbox response before that.
+- ✅ The pure validation/formatting tools are public and need no auth (`/api/mcp/public`).
+- 🔧 Payments, logistics & messaging require per-tenant credential onboarding (see **Maturity** above).
+- No customers and no real business volume — Velora is a portfolio project.
 
 ## Links
 
