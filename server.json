@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "com.somosvelora/velora",
-  "description": "Argentine commerce MCP (portfolio project): AFIP invoicing, MercadoPago, logistics, catalog, WhatsApp.",
+  "description": "Argentine commerce MCP (portfolio project): AFIP invoicing, MercadoPago, shipping, catalog, WhatsApp",
   "repository": {
     "url": "https://github.com/crossi-dev/velora-mcp",
     "source": "github"
